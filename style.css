@@ -1,0 +1,586 @@
+/* Base e Variáveis de Estilo Terminal Moderno/Cinematográfico */
+:root {
+    --bg-color: #050505;
+    --terminal-green: #00ff41;
+    --terminal-green-dim: #00aa2c;
+    --terminal-green-glow: rgba(0, 255, 65, 0.25);
+    --error-red: #ff3333;
+    --error-red-glow: rgba(255, 51, 51, 0.3);
+    --dark-metal: #1a1a1a;
+    --light-metal: #333333;
+    --text-color: #d1d1d1;
+    --font-stack: 'Courier New', Courier, monospace;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-stack);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efeito Geral de Tela de Monitor CRT Antigo e Linhas de Varredura */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.terminal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 60%, rgba(0,0,0,0.85) 100%);
+    z-index: 9998;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: block;
+    position: relative;
+}
+
+.screen {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+    padding-top: 5vh;
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+}
+
+.terminal-text, .terminal-text-final {
+    font-size: 14pt;
+    line-height: 1.6;
+    color: var(--terminal-green);
+    text-shadow: 0 0 4px var(--terminal-green-glow);
+    white-space: pre-line;
+    margin-bottom: 30px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#login-form {
+    background-color: rgba(20, 20, 20, 0.85);
+    border: 1px solid var(--light-metal);
+    padding: 35px;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    margin-top: 20px;
+}
+
+h1.glitch {
+    font-size: 22pt;
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.access-level {
+    font-size: 13pt;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--light-metal);
+    padding-bottom: 10px;
+}
+
+.highlight {
+    color: var(--terminal-green);
+    text-shadow: 0 0 5px var(--terminal-green-glow);
+}
+
+.input-group, .input-group-phase {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-size: 10pt;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    color: #aaa;
+}
+
+input[type="password"], input[type="text"] {
+    width: 100%;
+    background-color: #000000;
+    border: 1px solid var(--light-metal);
+    padding: 12px 15px;
+    color: var(--terminal-green);
+    font-family: var(--font-stack);
+    font-size: 12pt;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="password"]:focus, input[type="text"]:focus {
+    border-color: var(--terminal-green);
+    box-shadow: 0 0 8px var(--terminal-green-glow);
+}
+
+.btn {
+    background-color: transparent;
+    border: 1px solid var(--terminal-green);
+    color: var(--terminal-green);
+    padding: 12px 24px;
+    font-family: var(--font-stack);
+    font-size: 11pt;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+    text-shadow: 0 0 2px var(--terminal-green-glow);
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: var(--terminal-green);
+    color: #000000;
+    box-shadow: 0 0 15px var(--terminal-green-glow);
+}
+
+.action-btn { margin-top: 25px; }
+
+.action-btn-alert {
+    background-color: transparent;
+    border: 1px solid #555;
+    color: #aaa;
+    padding: 12px 24px;
+    font-family: var(--font-stack);
+    font-size: 11pt;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: all 0.3s;
+}
+
+.action-btn-alert:hover {
+    border-color: var(--error-red);
+    color: var(--error-red);
+    box-shadow: 0 0 10px var(--error-red-glow);
+}
+
+.error-msg {
+    color: var(--error-red);
+    font-size: 10pt;
+    margin-top: 8px;
+    min-height: 18px;
+    letter-spacing: 0.5px;
+}
+
+.center-text { text-align: center; }
+
+.shake-error {
+    animation: shake 0.4s ease-in-out;
+    border-color: var(--error-red) !important;
+    box-shadow: 0 0 15px var(--error-red-glow) !important;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* Spinner customizado (Loading Animado) */
+.spinner-box {
+    width: 200px;
+    height: 200px;
+    margin: 50px auto 0 auto;
+    position: relative;
+    display: block;
+}
+
+.configure-border-1, .configure-border-2 {
+    width: 115px;
+    height: 115px;
+    padding: 5px;
+    position: absolute;
+    top: 50%; left: 50%;
+    margin-top: -57px; margin-left: -57px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+
+.configure-border-1 {
+    border-left-color: var(--terminal-green);
+    border-right-color: var(--terminal-green);
+    animation: configure-clockwise 3s ease-in-out infinite;
+}
+
+.configure-border-2 {
+    border-top-color: var(--terminal-green);
+    border-bottom-color: var(--terminal-green);
+    animation: configure-xclockwise 3s ease-in-out infinite;
+}
+
+@keyframes configure-clockwise { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes configure-xclockwise { 0% { transform: rotate(45deg); } 100% { transform: rotate(-315deg); } }
+
+.dashboard-header {
+    background-color: var(--dark-metal);
+    border: 1px solid var(--light-metal);
+    padding: 15px 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.operation-title {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background-color: var(--terminal-green);
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.blink { animation: blink-anim 1.5s infinite; }
+@keyframes blink-anim { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+.countdown-label {
+    font-size: 8pt;
+    color: #666;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.countdown-container {
+    display: table;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.countdown-item { display: table-cell; padding: 0 12px; }
+.countdown-item span {
+    display: block;
+    font-size: 20pt;
+    font-weight: bold;
+    color: var(--terminal-green);
+    text-shadow: 0 0 5px var(--terminal-green-glow);
+}
+.countdown-item small {
+    display: block;
+    font-size: 8pt;
+    color: #888;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+.countdown-divider {
+    display: table-cell;
+    font-size: 20pt;
+    color: var(--light-metal);
+    vertical-align: top;
+    padding-top: 2px;
+}
+
+.progress-wrapper {
+    background-color: rgba(15, 15, 15, 0.9);
+    border: 1px solid var(--light-metal);
+    padding: 12px 18px;
+    border-radius: 4px;
+    margin-bottom: 25px;
+}
+
+.progress-text {
+    font-size: 9pt;
+    color: #aaa;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: #000000;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #222;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--terminal-green);
+    box-shadow: 0 0 8px var(--terminal-green-glow);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.phase-display-box {
+    background-color: rgba(20, 20, 20, 0.85);
+    border: 1px solid var(--light-metal);
+    border-radius: 4px;
+    padding: 30px;
+    min-height: 280px;
+    position: relative;
+}
+
+.phase-card { display: none; opacity: 0; }
+.phase-card.active {
+    display: block;
+    opacity: 1;
+    animation: fade-in-up 0.5s forwards;
+}
+
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.phase-title {
+    font-size: 13pt;
+    color: #ffffff;
+    border-bottom: 1px solid var(--light-metal);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.phase-content { font-size: 11pt; line-height: 1.6; color: var(--text-color); }
+.data-row { margin-bottom: 12px; }
+.label { color: #888; font-size: 10pt; }
+.value-highlight { color: #fff; font-weight: bold; margin-left: 5px; }
+.narrative-text { color: var(--text-color); margin-top: 8px; }
+
+.traits-list { list-style: none; }
+.trait-item {
+    margin-bottom: 15px;
+    font-size: 11pt;
+    opacity: 0;
+    transform: translateX(-10px);
+}
+.trait-item.reveal { opacity: 1; transform: translateX(0); transition: all 0.5s ease; }
+.check { color: var(--terminal-green); font-weight: bold; margin-right: 8px; }
+
+.instruction { font-size: 10.5pt; color: #aaa; margin-bottom: 15px; }
+.clue-box {
+    background-color: #0a0a0a;
+    border: 1px solid #222;
+    padding: 15px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+}
+.clue-item { margin-bottom: 8px; font-size: 10.5pt; }
+.clue-item:last-child { margin-bottom: 0; }
+.extra-clue { color: #dfaf2f; border-top: 1px dashed #333; padding-top: 8px; margin-top: 8px; }
+
+.alignment-center { text-align: center; }
+.security-notice {
+    color: #e6a23c;
+    font-size: 9.5pt;
+    margin: 15px 0;
+    letter-spacing: 0.5px;
+}
+
+/* Envelope Animado - Arquivo Manuscrito */
+.envelope-wrapper {
+    margin: 30px auto; width: 140px; height: 90px;
+    position: relative; perspective: 600px;
+}
+.envelope {
+    width: 100%; height: 100%; background-color: #2a2a2a;
+    border: 1px solid #444; position: relative;
+    border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+.envelope-flap {
+    position: absolute; top: 0; left: 0; width: 0; height: 0;
+    border-left: 70px solid transparent; border-right: 70px solid transparent;
+    border-top: 45px solid #3a3a3a; transform-origin: top; z-index: 3;
+}
+.envelope-body {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 50px;
+    background-color: #222; border-top: 1px solid #333; z-index: 2;
+    border-radius: 0 0 4px 4px;
+}
+.envelope-seal {
+    position: absolute; top: 35px; left: 50%; transform: translateX(-50%);
+    width: 55px; height: 22px; background-color: #551a1a;
+    color: #ff8888; font-size: 7pt; line-height: 22px;
+    text-align: center; border-radius: 2px; z-index: 4;
+    font-weight: bold; border: 1px solid #aa3333;
+}
+
+.warning-box {
+    border: 1px solid #e6a23c;
+    background-color: rgba(230, 162, 60, 0.05);
+    padding: 15px; color: #e6a23c; border-radius: 2px; margin-bottom: 20px;
+}
+.warning-icon { font-size: 20pt; display: block; margin-bottom: 5px; }
+.sub-warning { font-size: 9pt; color: #888; margin-top: 4px; }
+.dynamic-alert-box { min-height: 40px; margin-top: 15px; }
+.alert-danger-text { color: var(--error-red); font-weight: bold; font-size: 11pt; animation: blink-anim 0.8s infinite; }
+.alert-reason { font-size: 10pt; color: #aaa; margin-top: 5px; }
+
+.matrix-box {
+    background-color: #030303; border: 1px solid #1c1c1c; padding: 20px;
+    font-size: 9pt; margin-bottom: 20px; word-break: break-all;
+}
+.corrupted-text { color: #005511; letter-spacing: 1px; margin-bottom: 8px; }
+.corrupted-sub { color: #777; font-size: 9pt; }
+
+/* Fluxo Final Cinematográfico */
+.cinematic-text-flow { min-height: 220px; display: block; }
+.cinematic-line {
+    font-size: 11.5pt; line-height: 1.8; margin-bottom: 12px;
+    opacity: 0; transition: opacity 1.5s ease-in-out;
+}
+.cinematic-line.visible { opacity: 1; }
+.cinematic-important {
+    color: #ffffff; font-weight: bold; font-size: 13pt; margin: 20px 0 10px 0; letter-spacing: 1px;
+}
+.cinematic-location {
+    background-color: #111; border-left: 3px solid var(--terminal-green); padding: 12px 15px; margin: 15px 0;
+}
+.cinematic-location p { margin-bottom: 5px; }
+.cinematic-location p:last-child { margin-bottom: 0; }
+
+.bg-darken-1 { background-color: #030303 !important; transition: background-color 2s ease; }
+.bg-darken-2 { background-color: #010101 !important; transition: background-color 2s ease; }
+.bg-darken-3 { background-color: #000000 !important; transition: background-color 2s ease; }
+
+.glow-btn { border-color: #ffffff; color: #ffffff; text-shadow: 0 0 5px rgba(255,255,255,0.4); }
+.glow-btn:hover { background-color: #ffffff; color: #000000; box-shadow: 0 0 20px rgba(255,255,255,0.6); }
+
+/* Easter Egg: Modal Arquivo Oculto */
+.secret-modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.88); z-index: 99999;
+    display: flex; align-items: center; justify-content: center;
+}
+.secret-modal-box {
+    background: #0a0a0a; border: 1px solid var(--terminal-green);
+    box-shadow: 0 0 30px var(--terminal-green-glow);
+    padding: 35px; border-radius: 4px; max-width: 460px; width: 90%;
+    animation: fade-in-up 0.4s forwards;
+}
+.secret-modal-title {
+    font-size: 13pt; color: #ffffff; border-bottom: 1px solid var(--light-metal);
+    padding-bottom: 10px; margin-bottom: 20px; letter-spacing: 1px;
+}
+.secret-modal-body { margin-bottom: 25px; }
+.secret-status { font-size: 10pt; color: #aaa; margin-bottom: 12px; }
+.secret-observation { font-size: 10pt; color: #888; margin-bottom: 6px; }
+.secret-text { font-size: 11pt; color: var(--text-color); line-height: 1.6; }
+
+/* Cursor piscante do efeito typewriter */
+.typewriter-cursor {
+    color: var(--terminal-green);
+    animation: blink-anim 0.7s infinite;
+    font-weight: bold;
+    margin-left: 1px;
+}
+
+/* Efeito Glitch real no título principal */
+h1.glitch {
+    position: relative;
+}
+h1.glitch::before,
+h1.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    overflow: hidden;
+    font-size: inherit;
+    letter-spacing: inherit;
+    color: #ffffff;
+}
+h1.glitch::before {
+    left: 2px;
+    text-shadow: -1px 0 #00ff41;
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+    animation: glitch-top 3.5s infinite linear;
+}
+h1.glitch::after {
+    left: -2px;
+    text-shadow: 1px 0 #ff0044;
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+    animation: glitch-bottom 4s infinite linear;
+}
+
+@keyframes glitch-top {
+    0%, 85%, 100% { transform: translate(0); opacity: 0; }
+    86% { transform: translate(-3px, 1px); opacity: 1; }
+    88% { transform: translate(3px, -1px); opacity: 1; }
+    90% { transform: translate(0); opacity: 0; }
+    92% { transform: translate(2px, 1px); opacity: 1; }
+    94% { transform: translate(0); opacity: 0; }
+}
+
+@keyframes glitch-bottom {
+    0%, 78%, 100% { transform: translate(0); opacity: 0; }
+    79% { transform: translate(3px, 2px); opacity: 1; }
+    81% { transform: translate(-3px, -1px); opacity: 1; }
+    83% { transform: translate(0); opacity: 0; }
+    85% { transform: translate(-2px, 1px); opacity: 1; }
+    87% { transform: translate(0); opacity: 0; }
+}
+
+/* Flash de transição entre fases */
+.phase-transition-flash {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: var(--terminal-green);
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 4px;
+    animation: phase-flash 0.35s ease-out forwards;
+    z-index: 10;
+}
+
+@keyframes phase-flash {
+    0%   { opacity: 0.18; }
+    40%  { opacity: 0.08; }
+    100% { opacity: 0; }
+}
+
+@media (max-width: 600px) {
+    .container { padding: 12px; }
+    #login-form { padding: 20px; }
+    h1.glitch { font-size: 17pt; }
+    .countdown-item { padding: 0 6px; }
+    .countdown-item span { font-size: 15pt; }
+    .countdown-divider { font-size: 15pt; }
+    .phase-display-box { padding: 20px; }
+    .terminal-text { font-size: 12pt; }
+}

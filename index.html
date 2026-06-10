@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA DE INTELIGÊNCIA - ACESSO RESTRITO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="terminal-overlay"></div>
+
+    <div class="container">
+        
+        <section id="screen-auth" class="screen active">
+            <div id="boot-sequence" class="terminal-text"></div>
+            
+            <div id="login-form" class="fade-in hidden">
+                <h1 class="glitch" data-text="DOSSIÊ CLASSIFICADO">DOSSIÊ CLASSIFICADO</h1>
+                <h2 class="access-level">NÍVEL DE ACESSO: <span class="highlight">ESTELA</span></h2>
+                
+                <div class="input-group">
+                    <label for="password-field">INSIRA A CHAVE DE DESCRIPTOGRAFIA:</label>
+                    <input type="password" id="password-field" autocomplete="off" placeholder="Chave de segurança..." autofocus>
+                    <div id="auth-error" class="error-msg"></div>
+                </div>
+                
+                <button id="btn-login" class="btn">ACESSAR REGISTROS</button>
+            </div>
+        </section>
+
+        <section id="screen-loading" class="screen">
+            <div id="loading-sequence" class="terminal-text"></div>
+            <div class="spinner-box">
+                <div class="configure-border-1">
+                    <div class="configure-core"></div>
+                </div>
+                <div class="configure-border-2">
+                    <div class="configure-core"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-dashboard" class="screen">
+            <header class="dashboard-header">
+                <div class="operation-title">
+                    <span class="status-dot blink"></span> OPERAÇÃO FINAL
+                </div>
+            <div class="countdown-label">TEMPO RESTANTE PARA O ENCERRAMENTO DA OPERAÇÃO</div>
+                <div class="countdown-container">
+                    <div class="countdown-item"><span id="days">00</span><small>dias</small></div>
+                    <div class="countdown-divider">:</div>
+                    <div class="countdown-item"><span id="hours">00</span><small>horas</small></div>
+                    <div class="countdown-divider">:</div>
+                    <div class="countdown-item"><span id="minutes">00</span><small>minutos</small></div>
+                    <div class="countdown-divider">:</div>
+                    <div class="countdown-item"><span id="seconds">00</span><small>segundos</small></div>
+                </div>
+            </header>
+
+            <div class="progress-wrapper">
+                <div class="progress-text">PROGRESSO DA INVESTIGAÇÃO: <span id="progress-percentage">10%</span></div>
+                <div class="progress-bar-container">
+                    <div id="main-progress-bar" class="progress-bar-fill" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <div class="phase-display-box">
+                
+                <div id="phase-1" class="phase-card active">
+                    <h3 class="phase-title">DOSSIÊ 001</h3>
+                    <div class="phase-content text-typewriter-p1"></div>
+                    <button id="btn-p1" class="btn action-btn hidden">ANALISAR EVIDÊNCIAS</button>
+                </div>
+
+                <div id="phase-2" class="phase-card">
+                    <h3 class="phase-title">REGISTRO HISTÓRICO</h3>
+                    <div class="phase-content">
+                        <p class="data-row"><span class="label">DATA DA PRIMEIRA APARIÇÃO:</span> <span class="value-highlight">04/06/2022</span></p>
+                        <p class="data-row"><span class="label">STATUS ATUAL:</span></p>
+                        <p class="narrative-text long-text-p2"></p>
+                    </div>
+                    <button id="btn-p2" class="btn action-btn hidden">CONTINUAR</button>
+                </div>
+
+                <div id="phase-3" class="phase-card">
+                    <h3 class="phase-title">PERFIL DA SUSPEITA</h3>
+                    <div class="phase-content">
+                        <ul id="suspect-traits" class="traits-list">
+                            <li class="trait-item"><span class="check">✓</span> Sorriso marcante</li>
+                            <li class="trait-item"><span class="check">✓</span> Capacidade de melhorar dias difíceis</li>
+                            <li class="trait-item"><span class="check">✓</span> Responsável por alterações emocionais inexplicáveis</li>
+                            <li class="trait-item"><span class="check">✓</span> Extremamente perigosa para corações distraídos</li>
+                            <li class="trait-item"><span class="check">✓</span> Principal suspeita da investigação</li>
+                        </ul>
+                    </div>
+                    <button id="btn-p3" class="btn action-btn hidden">AVANÇAR PARA ARQUIVOS OPERACIONAIS</button>
+                </div>
+
+                <div id="phase-4" class="phase-card">
+                    <h3 class="phase-title">ARQUIVO GASTRONÔMICO</h3>
+                    <div class="phase-content">
+                        <p class="instruction">Decodifique o elemento operacional essencial abaixo:</p>
+                        <div class="clue-box">
+                            <p class="clue-item">• Origem europeia.</p>
+                            <p class="clue-item">• Possui recheio.</p>
+                            <p class="clue-item">• Possui camadas.</p>
+                            <p class="clue-item">• Participará da operação.</p>
+                            <p id="extra-clue-4" class="clue-item extra-clue hidden">• PISTA ADICIONAL: Clássica massa italiana em formato cilíndrico recheada.</p>
+                        </div>
+                        <div class="input-group-phase">
+                            <input type="text" id="riddle-4-input" autocomplete="off" placeholder="Digite a resposta...">
+                            <div id="riddle-4-error" class="error-msg"></div>
+                        </div>
+                    </div>
+                    <button id="btn-p4" class="btn action-btn">VERIFICAR REQUISITO</button>
+                </div>
+
+                <div id="phase-5" class="phase-card">
+                    <h3 class="phase-title">DOCUMENTO 22-B</h3>
+                    <div class="phase-content">
+                        <p class="instruction">Decodifique o segundo elemento operacional essencial:</p>
+                        <div class="clue-box">
+                            <p class="clue-item">• Contém chocolate.</p>
+                            <p class="clue-item">• Possui alto índice de felicidade.</p>
+                            <p class="clue-item">• Frequentemente encontrado em comemorações.</p>
+                            <p class="clue-item">• Participará da operação.</p>
+                            <p id="extra-clue-5" class="clue-item extra-clue hidden">• PISTA ADICIONAL: O doce tradicional brasileiro mais famoso de festas.</p>
+                        </div>
+                        <div class="input-group-phase">
+                            <input type="text" id="riddle-5-input" autocomplete="off" placeholder="Digite a resposta...">
+                            <div id="riddle-5-error" class="error-msg"></div>
+                        </div>
+                    </div>
+                    <button id="btn-p5" class="btn action-btn">VERIFICAR REQUISITO</button>
+                </div>
+
+                <div id="phase-6" class="phase-card">
+                    <h3 class="phase-title">DOCUMENTO MANUSCRITO</h3>
+                    <div class="phase-content alignment-center">
+                        <p class="narrative-text">Foi localizado um documento escrito manualmente.</p>
+                        <p class="security-notice">CONTEÚDO CLASSIFICADO. LIBERAÇÃO PERMITIDA APENAS PRESENCIALMENTE.</p>
+                        
+                        <div class="envelope-wrapper">
+                            <div class="envelope" id="manuscript-envelope">
+                                <div class="envelope-flap"></div>
+                                <div class="envelope-body"></div>
+                                <div class="envelope-seal">RESTRITO</div>
+                            </div>
+                        </div>
+                        <div id="envelope-notice" class="error-msg center-text"></div>
+                    </div>
+                    <button id="btn-p6" class="btn action-btn-alert">TENTAR ABRIR</button>
+                </div>
+
+                <div id="phase-7" class="phase-card">
+                    <h3 class="phase-title">ARQUIVO X-17</h3>
+                    <div class="phase-content alignment-center">
+                        <div class="warning-box">
+                            <span class="warning-icon">⚠</span>
+                            <p>ACESSO ALTAMENTE RESTRITO</p>
+                            <p class="sub-warning">Tentativa de recuperação forçada de logs corrompidos.</p>
+                        </div>
+                        <div id="x17-dynamic-area" class="dynamic-alert-box"></div>
+                    </div>
+                    <button id="btn-p7" class="btn action-btn">RECUPERAR ARQUIVO</button>
+                </div>
+
+                <div id="phase-8" class="phase-card">
+                    <h3 class="phase-title">ARQUIVO CORROMPIDO</h3>
+                    <div class="phase-content alignment-center">
+                        <div class="matrix-box">
+                            <p class="corrupted-text">01000101 01011000 01000011 01000101 01010011 01010011 01001111</p>
+                            <p class="corrupted-sub">SETOR DE MEMÓRIA DANIFICADO POR EVENTO INTERNO</p>
+                        </div>
+                        <div id="p8-dynamic-area" class="dynamic-alert-box"></div>
+                    </div>
+                    <button id="btn-p8" class="btn action-btn-alert">RECUPERAR DADOS</button>
+                </div>
+
+                <div id="phase-9" class="phase-card">
+                    <h3 class="phase-title">ANÁLISE FINAL</h3>
+                    <div id="cinematic-container" class="cinematic-text-flow">
+                        </div>
+                    <button id="btn-p9" class="btn action-btn hidden glow-btn">ENCERRAR INVESTIGAÇÃO</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="screen-final" class="screen">
+            <div id="final-sequence" class="terminal-text-final"></div>
+        </section>
+        
+    </div>
+    
+    <!-- ARQUIVO OCULTO: Easter Egg - ativado por 5 cliques no título -->
+    <div id="secret-modal" class="secret-modal-overlay hidden">
+        <div class="secret-modal-box">
+            <h3 class="secret-modal-title">ARQUIVO NÃO CATALOGADO</h3>
+            <div class="secret-modal-body">
+                <p class="secret-status">Status: <span class="highlight">Extremamente confidencial.</span></p>
+                <p class="secret-observation">Observação:</p>
+                <p class="secret-text">A suspeita apresenta capacidade incomum de transformar dias comuns em memórias.</p>
+            </div>
+            <button id="btn-close-secret" class="btn">FECHAR</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
